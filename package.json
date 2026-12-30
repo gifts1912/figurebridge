@@ -1,0 +1,67 @@
+{
+  "name": "dsh-figurebridge",
+  "description": "Mermaid to PPT & SVG: Parse flowcharts, Compare layouts, Export editable PPTX. Local processing in DeepSeek Harness. Review before exporting.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://github.com/gifts1912/figurebridge",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gifts1912/figurebridge.git"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "Mermaid转PPT",
+    "流程图",
+    "论文流程图",
+    "科研绘图",
+    "可编辑PPT",
+    "SVG矢量图",
+    "答辩PPT",
+    "Mermaid流程图",
+    "mermaid to ppt",
+    "mermaid",
+    "flowchart",
+    "pptx",
+    "svg",
+    "powerpoint",
+    "editable diagrams",
+    "research figures",
+    "mermaid-to-ppt",
+    "editable-diagrams",
+    "research-figures",
+    "deepseek-harness",
+    "dsh-plugin",
+    "local-first",
+    "figurebridge",
+    "dsh",
+    "dsh-bundle"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": "0.4.0-rc.2"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
